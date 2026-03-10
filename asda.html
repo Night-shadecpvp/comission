@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Commissions</title>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --sketch-border: 3px solid #333;
+        --paper: #fdfaf0;
+    }
+
+    body {
+        background-color: #e5e5e5;
+        font-family: 'Architects Daughter', cursive;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .container {
+        background: var(--paper);
+        padding: 30px;
+        max-width: 600px;
+        width: 100%;
+        border: var(--sketch-border);
+        border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+        box-shadow: 8px 8px 0px #333;
+    }
+
+    h1 { text-align: center; text-decoration: underline; margin-top: 0; }
+
+    .price-guide {
+        border: 2px dashed #333;
+        padding: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        border-radius: 10px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: bold; margin-bottom: 5px; }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: var(--sketch-border);
+        border-radius: 15px 225px 15px 255px/255px 15px 225px 15px;
+        background: transparent;
+        font-family: 'Architects Daughter', cursive;
+        box-sizing: border-box;
+        font-size: 1rem;
+    }
+
+    #other-box { display: none; margin-top: 10px; border-color: #888; }
+
+    .ref-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .ref-item {
+        text-align: center;
+        font-size: 0.8rem;
+        border: 1px solid #aaa;
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    .ref-item img { width: 100%; height: 60px; object-fit: contain; }
+
+    .tip-section {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff9c4;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #333;
+    }
+
+    .tip-section input { width: 80px; background: white; }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        background: #ffde59;
+        font-size: 1.5rem;
+        font-family: 'Architects Daughter', cursive;
+        border: var(--sketch-border);
+        border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-top: 20px;
+    }
+
+    button:hover { transform: translateY(-3px); background: #fcd12a; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Commission Me!</h1>
+    
+    <div class="price-guide">
+        Chibi: $1.50 | Anime: $2.00 | NSFW: $2.00 | Other: $1.00 - $10.00
+    </div>
+
+    <form action="https://formspree.io/f/myknedgk" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label>OC Name & Age:</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="text" name="age" placeholder="Age" style="width: 100px;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Character Type:</label>
+            <select name="type" id="type-select" onchange="checkType()">
+                <option value="Chibi">Chibi ($1.50)</option>
+                <option value="Anime">Anime ($2.00)</option>
+                <option value="NSFW">NSFW ($2.00)</option>
+                <option value="Other">Other (Fill in...)</option>
+            </select>
+            <input type="text" id="other-box" name="other_details" placeholder="Describe type (Price: $1-$10)">
+        </div>
+
+        <div class="form-group">
+            <label>Reference Image:</label>
+            <div class="ref-grid">
+                <div class="ref-item">Roblox<br>Avatar</div>
+                <div class="ref-item">Minecraft<br>Skin</div>
+                <div class="ref-item">OC Sketch</div>
+                <div class="ref-item">Picrew</div>
+            </div>
+            <input type="text" name="ref_link" placeholder="Paste link here..." style="margin-top:10px;">
+            <p style="font-size: 0.8rem;">Or upload file:</p>
+            <input type="file" name="upload" style="border:none; padding:0;">
+        </div>
+
+        <div class="form-group">
+            <label>Pose Reference:</label>
+            <textarea name="pose" rows="2" placeholder="Describe pose or paste link..."></textarea>
+        </div>
+
+        <div class="form-group tip-section">
+            <label style="margin:0;">Add a Tip? $</label>
+            <input type="number" name="tip" placeholder="0.00">
+            <span>❤️</span>
+        </div>
+
+        <div class="form-group">
+            <label>Extra Notes:</label>
+            <textarea name="notes" rows="3" placeholder="Expressions, accessories, etc."></textarea>
+        </div>
+
+        <button type="submit">SEND REQUEST! ✨</button>
+    </form>
+</div>
+
+<script>
+function checkType() {
+    var select = document.getElementById('type-select');
+    var otherInput = document.getElementById('other-box');
+    otherInput.style.display = (select.value === 'Other') ? 'block' : 'none';
+}
+</script>
+
+</body>
+</html>
